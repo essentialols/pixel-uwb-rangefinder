@@ -198,7 +198,7 @@ Answers recorded so far:
 
 ## Known gaps
 
-- Several scripts are tied to one setup: `deploy_modules.sh`, `flash_and_test.sh`, `tools/build_testmode.sh`, `tools/setup_patched_module.sh`, `tools/uwb_diag_capture.sh` and `tools/uwb_session.sh` call `ssh h1` and use paths under `/tmp` on that host.
+- Several scripts are tied to one setup: `deploy_modules.sh`, `flash_and_test.sh`, `tools/build_testmode.sh`, `tools/setup_patched_module.sh`, `tools/uwb_diag_capture.sh` and `tools/uwb_session.sh` call `ssh <build-host>` and use paths under `/tmp` on that host.
 - `tools/uwb_hotswap_capture.sh` looks for `modules/dw3000_patched.ko` and for `cir_stream` and `cir_reader` in the current directory; none of these exist in the repo (the binaries are in `build/`).
 - Several analysis tools default to or document `data/cir_captures/baseline_50ms_64bins_mags.csv` and `baseline_50ms_64bins.csv`, which are not committed.
 - The patch scripts default to `/tmp/dw3000_vendor.ko` as input. Their offsets belong to one specific vendor module build; they compare the instruction words they replace against expected values and stop on a mismatch.

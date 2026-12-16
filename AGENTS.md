@@ -91,7 +91,7 @@ Do not rewrite history or delete these files without the owner.
 
 - `make` writes binaries to the repo root, but `deploy.sh` pushes `build/*`. A rebuilt tool is not what `deploy.sh` deploys unless you copy it into `build/`.
 - `build/` has no `uwb_spi_raw` or `uwb_nl_probe`; the Makefile has no target for `cir_stream`, `cir_reader`, `pctt_inject`, `uwb_raw_rx` or `uwb_rx_start`.
-- Two ways of reaching the phone are mixed. `deploy.sh`, `run_session1.sh`, `make deploy`, `tools/uwb_hotswap_capture.sh` and the `adb` lines in the script headers assume `adb` on the local machine. `deploy_modules.sh`, `flash_and_test.sh`, `tools/setup_patched_module.sh`, `tools/uwb_diag_capture.sh` and `tools/uwb_session.sh` go through `ssh h1` (a build host with the phone attached), and `tools/build_testmode.sh` uses both local `adb` and `ssh h1`. The the build host scripts use paths under `/tmp` on that host, such as `/tmp/android14-kernel`, `/tmp/dw3000-src` and `/tmp/v1_artifacts`.
+- Two ways of reaching the phone are mixed. `deploy.sh`, `run_session1.sh`, `make deploy`, `tools/uwb_hotswap_capture.sh` and the `adb` lines in the script headers assume `adb` on the local machine. `deploy_modules.sh`, `flash_and_test.sh`, `tools/setup_patched_module.sh`, `tools/uwb_diag_capture.sh` and `tools/uwb_session.sh` go through `ssh <build-host>` (a build host with the phone attached), and `tools/build_testmode.sh` uses both local `adb` and `ssh <build-host>`. The the build host scripts use paths under `/tmp` on that host, such as `/tmp/android14-kernel`, `/tmp/dw3000-src` and `/tmp/v1_artifacts`.
 - `flash_and_test.sh` calls `/data/local/tmp/load_module` on the phone; no source for that helper is in the repo.
 - `tools/uwb_hotswap_capture.sh` looks for `modules/dw3000_patched.ko` and for `cir_stream`/`cir_reader` in the current directory. The repo has no `modules/` directory and the binaries are in `build/`.
 - `tools/uwb_autonomous.sh` loads `/data/local/tmp/dw3000_patched.ko` if present, otherwise the vendor module. `tools/setup_patched_module.sh` loads `dw3000_cir_stream_v3.ko`, and `NEXT_SESSION.md` uses `dw3000_cir_v7a.ko`. None of these module files are in the repo, and the patch scripts write other names (`/tmp/dw3000_cir_<version>.ko`).
@@ -117,7 +117,7 @@ Do not rewrite history or delete these files without the owner.
 
 ## Do not do without the owner
 
-- Anything that touches the phone: `make deploy`, `./deploy.sh`, `run_session1.sh`, any `adb` or `ssh h1` command, any script in `tools/` that is not pure offline analysis.
+- Anything that touches the phone: `make deploy`, `./deploy.sh`, `run_session1.sh`, any `adb` or `ssh <build-host>` command, any script in `tools/` that is not pure offline analysis.
 - Flashing or writing partitions: `flash_and_test.sh` (writes `boot_a` with `dd`), the `fastboot flash` commands in the notes, `deploy_modules.sh` (remounts and overwrites vendor module partitions). `RECOVERY.md` documents a boot failure from flashing an unverified image.
 - Loading or unloading kernel modules, setting SELinux permissive, stopping the UWB HAL. `FRONTIER.md` records hard lockups and kernel panics from several patched modules.
 - Register writes and transmit test modes: `tools/dw3000_regwrite.sh` (`cw-on` enables a continuous-wave transmission), `pctt_inject --cw` and `--cont-tx`.
