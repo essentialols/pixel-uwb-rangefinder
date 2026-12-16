@@ -103,7 +103,7 @@ Do not rewrite history or delete these files without the owner.
 - `uwb_testmode.c` documents a `-i` option in its header comment that the option parser does not accept. `uwb_spi_raw.c` expects device id `0xDECA0302` in a comment, while the notes record `deca0314` for this chip.
 - The notes disagree with each other over time. Examples: `HANDOVER.md` says module loading is blocked (later solved by the kernel patch); `ARCHITECTURE.md` and `CIR_CAPTURE_STATUS.md` say testmode is not compiled into the vendor module (E024 corrects this); `ARCHITECTURE.md` describes a working 5-patch CIR stream (the later sessions got zero I/Q); `BUILD.md` step 7 and `deploy_modules.sh` replace modules on `vendor_dlkm`, which `RELAY_ANALYSIS.md` and `FRONTIER.md` record as blocked by dm-verity. Where notes conflict, the later commit wins.
 - Session numbering is not consistent between `EXPERIMENTS.yaml`, `CIR_CAPTURE_STATUS.md` and `FRONTIER.md`; refer to experiment ids or dates instead.
-- `README.md` links to `../pixel-tof-rangefinder` with a relative path that only resolves when both repos are checked out side by side.
+- `README.md` links to a sibling repository with a relative path that only resolves when both repos are checked out side by side.
 
 ## Which notes are current
 
