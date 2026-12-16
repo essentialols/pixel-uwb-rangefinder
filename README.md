@@ -75,7 +75,7 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for full system design, data flow, and fi
 ## Requirements
 
 - A Pixel 7 Pro with unlocked bootloader and root (the notes use LineageOS with Magisk, kernel `6.1.145-android14-11`). Kernel and module offsets in the patch scripts are specific to that build.
-- `adb` on the host. Several scripts instead reach the phone through a build host with the SSH alias `h1` (`ssh h1 "adb shell ..."`); see Known gaps.
+- `adb` on the host. Several scripts instead reach the phone through a build host with the SSH alias for the build host (`ssh <build-host> "adb shell ..."`); see Known gaps.
 - An aarch64 cross-compiler for the C tools: `aarch64-linux-gnu-gcc`, or `aarch64-unknown-linux-musl-gcc` as the Makefile fallback.
 - Python 3 with `numpy` for the analysis tools. `scipy` and `matplotlib` are optional (`tools/cir_noise_characterize.py`, `tools/analyze_cir.py --plot`). There is no requirements file.
 - The `lz4` command-line tool for `pack_boot.py`.
